@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品詳情 | Nerida L. Chou</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Work detail specific styles */
+        .work-detail {
+            padding-top: calc(var(--spacing-unit) * 20);
+            min-height: 100vh;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--color-gray);
+            margin-bottom: calc(var(--spacing-unit) * 6);
+            transition: all 0.3s var(--ease);
+        }
+        
+        .back-link:hover {
+            color: var(--color-black);
+            transform: translateX(-5px);
+        }
+        
+        .work-detail-hero {
+            margin-bottom: calc(var(--spacing-unit) * 10);
+        }
+        
+        .work-detail-number {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--color-light-gray);
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .work-detail-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 400;
+            margin-bottom: calc(var(--spacing-unit) * 3);
+        }
+        
+        .work-detail-category {
+            font-size: 0.9rem;
+            color: var(--color-gray);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: calc(var(--spacing-unit) * 6);
+        }
+        
+        .work-detail-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: calc(var(--spacing-unit) * 6);
+            padding: calc(var(--spacing-unit) * 6) 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            margin-bottom: calc(var(--spacing-unit) * 10);
+        }
+        
+        .meta-item {
+            
+        }
+        
+        .meta-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-gray);
+            margin-bottom: calc(var(--spacing-unit) * 1);
+        }
+        
+        .meta-value {
+            font-size: 1rem;
+        }
+        
+        .work-detail-image {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: var(--color-white);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            margin-bottom: calc(var(--spacing-unit) * 10);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .work-detail-image .work-placeholder {
+            font-size: 8rem;
+            opacity: 0.2;
+        }
+        
+        /* Project Links */
+        .work-links {
+            display: flex;
+            gap: calc(var(--spacing-unit) * 3);
+            justify-content: center;
+            margin-bottom: calc(var(--spacing-unit) * 10);
+        }
+        
+        .work-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: calc(var(--spacing-unit) * 2);
+            padding: calc(var(--spacing-unit) * 3) calc(var(--spacing-unit) * 6);
+            background: var(--color-black);
+            color: var(--color-white);
+            border: 2px solid var(--color-black);
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: all 0.3s var(--ease);
+        }
+        
+        .work-link-btn:hover {
+            background: var(--color-white);
+            color: var(--color-black);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .work-link-btn span:first-child {
+            font-size: 1.3rem;
+        }
+        
+        .work-detail-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .work-detail-content h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 600;
+            margin: calc(var(--spacing-unit) * 8) 0 calc(var(--spacing-unit) * 4);
+        }
+        
+        .work-detail-content p {
+            margin-bottom: calc(var(--spacing-unit) * 4);
+            line-height: 1.8;
+        }
+        
+        .work-detail-content ul {
+            list-style: none;
+            margin: calc(var(--spacing-unit) * 4) 0;
+        }
+        
+        .work-detail-content li {
+            padding-left: calc(var(--spacing-unit) * 3);
+            position: relative;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .work-detail-content li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+        }
+        
+        .next-work {
+            margin-top: calc(var(--spacing-unit) * 15);
+            padding: calc(var(--spacing-unit) * 10) 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .next-work-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-gray);
+            margin-bottom: calc(var(--spacing-unit) * 3);
+        }
+        
+        .next-work-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 600;
+            transition: all 0.3s var(--ease);
+        }
+        
+        .next-work-link:hover .next-work-title {
+            color: var(--color-gold);
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            .work-detail {
+                padding-top: calc(var(--spacing-unit) * 15);
+            }
+            
+            .work-detail-title {
+                font-size: 2.5rem;
+            }
+            
+            .work-detail-meta {
+                grid-template-columns: 1fr;
+                gap: calc(var(--spacing-unit) * 4);
+            }
+            
+            .work-detail-image {
+                aspect-ratio: 1 / 1;
+            }
+            
+            .work-detail-image .work-placeholder {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">N.L.C</a>
+                <button class="mobile-menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="nav">
+                    <a href="index.html#about" class="nav-link">關於</a>
+                    <a href="index.html#experience" class="nav-link">經歷</a>
+                    <a href="index.html#works" class="nav-link">作品</a>
+                    <a href="index.html#contact" class="nav-link">聯絡</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Work Detail -->
+    <section class="work-detail">
+        <div class="container">
+            <a href="index.html#works" class="back-link">
+                <span>←</span>
+                <span>返回作品列表</span>
+            </a>
+            
+            <div class="work-detail-hero">
+                <div class="work-detail-number" id="workNumber">01</div>
+                <h1 class="work-detail-title" id="workTitle">我的選擇就是你</h1>
+                <p class="work-detail-category" id="workCategory">互動遊戲</p>
+            </div>
+            
+            <div class="work-detail-meta">
+                <div class="meta-item">
+                    <div class="meta-label">年份</div>
+                    <div class="meta-value" id="workYear">2024</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">角色</div>
+                    <div class="meta-value" id="workRole">設計師 & 開發者</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">工具</div>
+                    <div class="meta-value" id="workTools">JavaScript, HTML, CSS</div>
+                </div>
+            </div>
+            
+            <div class="work-detail-image">
+                <div class="work-placeholder" id="workEmoji">🎮</div>
+            </div>
+            
+            <!-- Project Links -->
+            <div class="work-links" id="workLinks" style="display: none;">
+                <a href="#" class="work-link-btn" id="gameLink" target="_blank" rel="noopener">
+                    <span>🎮</span>
+                    <span>查看遊戲</span>
+                </a>
+            </div>
+            
+            <div class="work-detail-content" id="workContent">
+                <h3>專案概述</h3>
+                <p>
+                    《我的選擇就是你》是一款戀愛模擬視覺小說遊戲，玩家可以在遊戲中體驗不同的劇情分支，並與角色建立情感連結。遊戲採用雙路線系統，提供豐富的互動選擇。
+                </p>
+                
+                <h3>核心功能</h3>
+                <ul>
+                    <li>雙路線系統：男性角色（安乾皓）和女性角色（Irene）兩條完整路線</li>
+                    <li>分支對話系統：玩家的選擇會影響劇情走向</li>
+                    <li>好感度追蹤：即時顯示與角色的關係變化</li>
+                    <li>存檔/讀檔功能：可隨時保存遊戲進度</li>
+                    <li>多結局設計：根據玩家選擇達成不同結局</li>
+                </ul>
+                
+                <h3>設計理念</h3>
+                <p>
+                    遊戲採用現代簡約的視覺風格，注重使用者體驗。透過細膩的文字敘事和精心設計的選項，讓玩家能夠完全沉浸在故事中，體驗不同選擇帶來的情感變化。
+                </p>
+            </div>
+            
+            <div class="next-work">
+                <div class="next-work-label">下一個專案</div>
+                <a href="works.html?id=2" class="next-work-link">
+                    <h2 class="next-work-title" id="nextWorkTitle">夢想訪談紀錄片</h2>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">&copy; 2025 Nerida L. Chou. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 從 URL 獲取作品 ID
+        const urlParams = new URLSearchParams(window.location.search);
+        const workId = urlParams.get('id') || '1';
+        
+        // 作品資料 - 中文版
+        const works = {
+            '1': {
+                number: '01',
+                title: '我的選擇就是你',
+                category: '互動遊戲',
+                year: '2024',
+                role: '設計師 & 開發者',
+                tools: 'JavaScript, HTML, CSS',
+                emoji: '🎮',
+                link: 'https://ptqwn2gqjm-arch.github.io/an/game-5/',
+                linkText: '查看遊戲',
+                content: {
+                    overview: '《我的選擇就是你》是一款戀愛模擬視覺小說遊戲，玩家可以在遊戲中體驗不同的劇情分支，並與角色建立情感連結。遊戲採用雙路線系統，提供豐富的互動選擇。',
+                    features: [
+                        '雙路線系統：男性角色（安乾皓）和女性角色（Irene）兩條完整路線',
+                        '分支對話系統：玩家的選擇會影響劇情走向',
+                        '好感度追蹤：即時顯示與角色的關係變化',
+                        '存檔/讀檔功能：可隨時保存遊戲進度',
+                        '多結局設計：根據玩家選擇達成不同結局'
+                    ],
+                    concept: '遊戲採用現代簡約的視覺風格，注重使用者體驗。透過細膩的文字敘事和精心設計的選項，讓玩家能夠完全沉浸在故事中，體驗不同選擇帶來的情感變化。'
+                },
+                next: '2'
+            },
+            '2': {
+                number: '02',
+                title: '夢想訪談紀錄片',
+                category: '影像創作',
+                year: '2024 - 2025',
+                role: '導演 & 剪輯師',
+                tools: 'Premiere Pro, After Effects',
+                emoji: '🎬',
+                content: {
+                    overview: '《夢想訪談紀錄片》是一部公視風格的訪談紀錄片，記錄同學們追逐夢想的故事。透過深度訪談，呈現每個人獨特的生命經驗和對未來的期許。',
+                    features: [
+                        '深度訪談：與多位同學進行一對一訪談',
+                        '故事敘事：以紀錄片手法呈現真實故事',
+                        '情感捕捉：記錄受訪者最真實的情感瞬間',
+                        '專業剪輯：運用剪輯技巧強化敘事節奏',
+                        '配樂設計：選用合適音樂烘托氛圍'
+                    ],
+                    concept: '紀錄片採用公視的紀實風格，不加過多修飾，讓受訪者的故事自然流露。希望透過這部作品，讓更多人看見年輕世代追夢的勇氣與堅持。'
+                },
+                next: '1'
+            }
+        };
+        
+        // 載入作品資料
+        const work = works[workId];
+        if (work) {
+            document.getElementById('workNumber').textContent = work.number;
+            document.getElementById('workTitle').textContent = work.title;
+            document.getElementById('workCategory').textContent = work.category;
+            document.getElementById('workYear').textContent = work.year;
+            document.getElementById('workRole').textContent = work.role;
+            document.getElementById('workTools').textContent = work.tools;
+            document.getElementById('workEmoji').textContent = work.emoji;
+            
+            // 顯示專案連結
+            if (work.link) {
+                const workLinks = document.getElementById('workLinks');
+                const gameLink = document.getElementById('gameLink');
+                gameLink.href = work.link;
+                gameLink.querySelector('span:last-child').textContent = work.linkText;
+                workLinks.style.display = 'flex';
+            }
+            
+            // 載入內容
+            const content = work.content;
+            const contentHTML = `
+                <h3>專案概述</h3>
+                <p>${content.overview}</p>
+                
+                <h3>核心功能</h3>
+                <ul>
+                    ${content.features.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+                
+                <h3>設計理念</h3>
+                <p>${content.concept}</p>
+            `;
+            document.getElementById('workContent').innerHTML = contentHTML;
+                    
+            // 下一個作品
+            const nextWork = works[work.next];
+            if (nextWork) {
+                document.getElementById('nextWorkTitle').textContent = nextWork.title;
+                document.querySelector('.next-work-link').href = `works.html?id=${work.next}`;
+            }
+        }
+        
+        // 頁面載入動畫
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.8s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
